@@ -171,13 +171,22 @@ nav a.on{background:var(--soft)}
 /* contact */
 .contact .wrap{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
 @media(max-width:820px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
-.reach{display:grid;gap:16px}
-.reach div{display:flex;gap:12px;align-items:flex-start}
-.reach b{display:block}
-.reach span{color:var(--mute);overflow-wrap:anywhere}
+.reach{display:grid;gap:12px}
+.rc{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+a.rc:hover{border-color:var(--brand);box-shadow:0 8px 22px rgba(44,74,107,.08)}
+.ci{flex:none;width:44px;height:44px;border-radius:12px;background:var(--tint);display:grid;place-items:center}
+.rc b{display:block;font-size:13px;color:var(--mute);font-weight:700}
+.rc span span{display:block;font-weight:700;font-size:16px;color:var(--ink);overflow-wrap:anywhere}
 
 footer{background:var(--slate);color:#D6E0EA;padding:34px max(5vw,18px) 96px;font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-between;align-items:center}
+footer .wrap{display:flex;flex-wrap:wrap;gap:22px 40px;justify-content:space-between;align-items:center}
+.fcol{display:flex;flex-direction:column;gap:12px}
+.faddr{margin:0;font-size:14px;line-height:1.6;color:#D6E0EA}
+.badges{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.badges li{display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);border-radius:14px;padding:10px 14px}
+.badges b{display:block;color:#fff;font-size:14px}
+.badges small{display:block;color:#C9D6E2;font-size:12px}
+.fbase{margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);font-size:13px;color:#C9D6E2}
 footer a{color:#fff}
 
 
@@ -517,52 +526,55 @@ footer a{color:#fff}
     <div>
       <p class="kicker">Plant location</p>
       <h2>In the heart of India, well connected</h2>
-      <p class="lede">Our manufacturing unit is at Borai, District – Durg (Chhattisgarh), with easy access to National Highway 53 and a nearby railway station on the Howrah–Mumbai main line.</p>
+      <p class="lede">Our manufacturing unit is at Borai, District – Durg (Chhattisgarh), a short drive from National Highway 53, with a railway station on the Howrah–Mumbai main line running alongside.</p>
       <ul class="conn">
         <li><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#fff" stroke="#E7E6E3"/><path d="M8 22h20M8 14h20" stroke="#161616" stroke-width="2"/><path d="M11 12v12M16 12v12M21 12v12M26 12v12" stroke="#161616" stroke-width="1.5"/></svg><div><b>Howrah–Mumbai main rail line</b><span>A railway station close to the plant sits on one of India's busiest freight and passenger corridors.</span></div></li>
         <li><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#fff" stroke="#E7E6E3"/><path d="M8 18h20" stroke="#2C4A6B" stroke-width="4" stroke-linecap="round"/></svg><div><b>National Highway 53</b><span>Direct road access east towards Odisha and west towards Nagpur and Mumbai.</span></div></li>
       </ul>
     </div>
     <div class="mapcard">
-      <svg viewBox="0 0 620 520" role="img" aria-label="Schematic map of Durg district showing the SMG Surgicals manufacturing unit at Borai, National Highway 53 and a nearby railway station">
+      <svg viewBox="0 0 620 520" role="img" aria-label="Schematic map of Durg district: the SMG Surgicals manufacturing unit at Borai lies a short distance from National Highway 53, with the Howrah–Mumbai rail line and a railway station running parallel to the highway">
         <rect width="620" height="520" fill="#FFFFFF"/>
-        <!-- Durg district (schematic outline) -->
-        <path d="M150 70 L250 48 L330 66 L400 52 L470 92 L500 160 L486 230 L520 300 L492 380 L430 430 L360 470 L280 460 L220 430 L160 440 L110 380 L120 310 L84 250 L104 170 Z" fill="#F2F6FA" stroke="#9DB3C8" stroke-width="2" stroke-linejoin="round"/>
-        <text x="310" y="110" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#8AA0B5" letter-spacing="3">DURG DISTRICT</text>
-        <text x="310" y="128" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="600" fill="#9AABBC">Chhattisgarh</text>
+        <path d="M150 50 L250 30 L330 48 L400 34 L470 74 L500 142 L486 212 L520 282 L492 362 L430 412 L360 452 L280 442 L220 412 L160 422 L110 362 L120 292 L84 232 L104 152 Z" fill="#F2F6FA" stroke="#9DB3C8" stroke-width="2" stroke-linejoin="round"/>
+        <text x="310" y="404" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#8AA0B5" letter-spacing="3">DURG DISTRICT</text>
+        <text x="310" y="422" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="600" fill="#9AABBC">Chhattisgarh</text>
         <!-- NH-53 -->
-        <path d="M20 318 C 140 312, 220 300, 300 296 S 470 286, 600 270" fill="none" stroke="#2C4A6B" stroke-width="7" stroke-linecap="round" opacity=".9"/>
-        <path d="M20 318 C 140 312, 220 300, 300 296 S 470 286, 600 270" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="10 10"/>
-        <rect x="44" y="330" width="62" height="26" rx="7" fill="#2C4A6B"/>
-        <text x="75" y="348" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#fff">NH-53</text>
-        <!-- Railway (Howrah–Mumbai main line) -->
-        <path d="M20 214 C 150 210, 250 204, 340 202 S 500 196, 600 186" fill="none" stroke="#1F2933" stroke-width="3.5"/>
-        <path d="M20 214 C 150 210, 250 204, 340 202 S 500 196, 600 186" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="8 8"/>
-        <text x="30" y="198" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="#1F2933">Howrah–Mumbai rail line</text>
-        <!-- railway station -->
-        <rect x="190" y="198" width="16" height="16" rx="3" fill="#fff" stroke="#1F2933" stroke-width="2.4"/>
-        <text x="198" y="238" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="#1F2933">Railway station</text>
-        <!-- Durg city -->
-        <circle cx="410" cy="252" r="6" fill="#6F8AA3"/>
-        <text x="422" y="248" font-family="Manrope,sans-serif" font-size="12.5" font-weight="700" fill="#5E7489">Durg</text>
-        <!-- access road from factory to NH -->
-        <path d="M290 296 L 290 352" stroke="#2C4A6B" stroke-width="2" stroke-dasharray="4 4"/>
-        <!-- Borai manufacturing unit -->
-        <circle cx="290" cy="372" r="40" fill="#2C4A6B" opacity=".10"/>
-        <circle cx="290" cy="372" r="26" fill="#2C4A6B" opacity=".16"/>
-        <g transform="translate(268 352)">
+        <path d="M20 232 C 150 228, 240 222, 320 220 S 480 214, 600 206" fill="none" stroke="#2C4A6B" stroke-width="8" stroke-linecap="round"/>
+        <path d="M20 232 C 150 228, 240 222, 320 220 S 480 214, 600 206" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="10 10"/>
+        <rect x="40" y="246" width="62" height="26" rx="7" fill="#2C4A6B"/>
+        <text x="71" y="264" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#fff">NH-53</text>
+        <!-- bridge on NH-53 -->
+        <path d="M232 208 q 18 -8 36 0 M232 238 q 18 8 36 0" fill="none" stroke="#1F2933" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M228 204 l 6 4 M272 204 l -6 4 M228 242 l 6 -4 M272 242 l -6 -4" stroke="#1F2933" stroke-width="2" stroke-linecap="round"/>
+        <text x="250" y="196" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="#1F2933">Bridge</text>
+        <!-- Railway, parallel below the highway -->
+        <path d="M20 300 C 150 296, 240 290, 320 288 S 480 282, 600 274" fill="none" stroke="#1F2933" stroke-width="3.5"/>
+        <path d="M20 300 C 150 296, 240 290, 320 288 S 480 282, 600 274" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="8 8"/>
+        <text x="40" y="322" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="#1F2933">Howrah–Mumbai rail line</text>
+        <rect x="372" y="276" width="16" height="16" rx="3" fill="#fff" stroke="#1F2933" stroke-width="2.4"/>
+        <text x="380" y="314" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="#1F2933">Railway station</text>
+        <!-- Durg town -->
+        <circle cx="500" cy="344" r="6" fill="#6F8AA3"/>
+        <text x="512" y="349" font-family="Manrope,sans-serif" font-size="12.5" font-weight="700" fill="#5E7489">Durg</text>
+        <!-- access road -->
+        <path d="M300 152 C 300 180, 296 196, 296 218" fill="none" stroke="#2C4A6B" stroke-width="2.2" stroke-dasharray="5 5"/>
+        <!-- manufacturing unit -->
+        <circle cx="300" cy="126" r="42" fill="#2C4A6B" opacity=".09"/>
+        <circle cx="300" cy="126" r="28" fill="#2C4A6B" opacity=".15"/>
+        <g transform="translate(278 106)">
           <rect x="0" y="0" width="44" height="40" rx="9" fill="#2C4A6B"/>
           <path d="M8 31 V 20 L 15 15 V 20 L 22 15 V 20 L 29 15 V 31 Z" fill="#fff"/>
           <rect x="31" y="9" width="5" height="22" rx="1" fill="#fff"/>
           <rect x="13" y="24" width="4" height="4" fill="#2C4A6B"/>
           <rect x="21" y="24" width="4" height="4" fill="#2C4A6B"/>
         </g>
-        <rect x="190" y="404" width="200" height="46" rx="12" fill="#2C4A6B"/>
-        <text x="290" y="424" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#fff">SMG Surgicals, Borai</text>
-        <text x="290" y="440" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" font-weight="600" fill="#D3DEE9">Manufacturing unit</text>
-        <!-- direction labels -->
-        <text x="24" y="300" font-family="Manrope,sans-serif" font-size="11.5" font-weight="600" fill="#8A9AAA">← towards Nagpur · Mumbai</text>
-        <text x="596" y="258" text-anchor="end" font-family="Manrope,sans-serif" font-size="11.5" font-weight="600" fill="#8A9AAA">towards Howrah →</text>
+        <path d="M342 126 H 360" stroke="#2C4A6B" stroke-width="2"/>
+        <rect x="360" y="102" width="196" height="48" rx="12" fill="#2C4A6B"/>
+        <text x="458" y="123" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#fff">SMG Surgicals, Borai</text>
+        <text x="458" y="140" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" font-weight="600" fill="#D3DEE9">Manufacturing unit</text>
+        <!-- directions -->
+        <text x="24" y="214" font-family="Manrope,sans-serif" font-size="11.5" font-weight="600" fill="#8A9AAA">← towards Nagpur · Mumbai</text>
+        <text x="596" y="196" text-anchor="end" font-family="Manrope,sans-serif" font-size="11.5" font-weight="600" fill="#8A9AAA">towards Howrah →</text>
         <text x="600" y="508" text-anchor="end" font-family="Manrope,sans-serif" font-size="11" font-weight="500" fill="#A3B1BF">Schematic, not to scale</text>
       </svg>
       <div class="legend">
@@ -570,6 +582,7 @@ footer a{color:#fff}
         <span><svg width="30" height="8" aria-hidden="true"><rect width="30" height="6" y="1" rx="3" fill="#2C4A6B"/></svg>NH-53</span>
         <span><svg width="30" height="8" aria-hidden="true"><rect width="30" height="4" y="2" fill="#1F2933"/><path d="M0 4h30" stroke="#fff" stroke-width="1.6" stroke-dasharray="5 5"/></svg>Rail line</span>
         <span><svg width="14" height="14" aria-hidden="true"><rect x="1" y="1" width="12" height="12" rx="2" fill="#fff" stroke="#1F2933" stroke-width="2"/></svg>Railway station</span>
+        <span><svg width="22" height="14" viewBox="0 0 44 28" aria-hidden="true"><path d="M4 6 q 18 -8 36 0 M4 22 q 18 8 36 0" fill="none" stroke="#1F2933" stroke-width="3" stroke-linecap="round"/></svg>Bridge</span>
       </div>
     </div>
   </div>
@@ -595,12 +608,13 @@ footer a{color:#fff}
     <div>
       <p class="kicker">Contact</p>
       <h2>Let's talk about your requirement</h2>
-      <p class="lede">Email us your product, quantity and delivery location, and we will get back to you personally.</p>
-      <div class="cta"><a class="btn btn-main" href="mailto:smgsurgicals@gmail.com?subject=Enquiry%20for%20SMG%20Surgicals">Email smgsurgicals@gmail.com</a></div>
+      <p class="lede">Share your product, quantity and delivery location. We will get back to you personally with availability and a quotation.</p>
+      <div class="cta"><a class="btn btn-main" href="mailto:smgsurgicals@gmail.com?subject=Enquiry%20for%20SMG%20Surgicals">Send an enquiry</a></div>
     </div>
     <div class="reach">
-      <div><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#161616" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg><div><b>Email</b><span>smgsurgicals@gmail.com</span></div></div>
-      <div><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#161616" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Location</b><span>Borai, District – Durg (Chhattisgarh), India</span></div></div>
+      <a class="rc" href="mailto:smgsurgicals@gmail.com"><span class="ci"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2C4A6B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg></span><span><b>Email</b><span>smgsurgicals@gmail.com</span></span></a>
+      <a class="rc" href="https://www.smgsurgicals.com"><span class="ci"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2C4A6B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.5 3.5 3.5 14.5 0 18M12 3c-3.5 3.5-3.5 14.5 0 18"/></svg></span><span><b>Website</b><span>www.smgsurgicals.com</span></span></a>
+      <div class="rc"><span class="ci"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2C4A6B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b>Manufacturing unit</b><span>Borai, District – Durg (Chhattisgarh), India</span></span></div>
     </div>
   </div>
 </section>
@@ -608,10 +622,16 @@ footer a{color:#fff}
 
 <footer>
   <div class="wrap">
-    <span class="fbrand"><svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><rect x="2" y="2" width="96" height="96" rx="24" fill="#FBFAF7"/><rect x="41" y="20" width="18" height="60" rx="9" fill="#2C4A6B"/><rect x="20" y="41" width="60" height="18" rx="9" fill="#2C4A6B"/><circle cx="50" cy="50" r="5" fill="#3AA8C1"/></svg><span><b>SMG</b><small>SURGICALS</small></span></span>
-    <span>© <span id="yr">2026</span> SMG Surgicals · Borai, District – Durg (Chhattisgarh), India</span>
-    <a href="mailto:smgsurgicals@gmail.com">smgsurgicals@gmail.com</a>
+    <div class="fcol">
+      <span class="fbrand"><svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><rect x="2" y="2" width="96" height="96" rx="24" fill="#FBFAF7"/><rect x="41" y="20" width="18" height="60" rx="9" fill="#2C4A6B"/><rect x="20" y="41" width="60" height="18" rx="9" fill="#2C4A6B"/><circle cx="50" cy="50" r="5" fill="#3AA8C1"/></svg><span><b>SMG</b><small>SURGICALS</small></span></span>
+      <p class="faddr">Borai, District – Durg (Chhattisgarh), India<br><a href="https://www.smgsurgicals.com">www.smgsurgicals.com</a></p>
+    </div>
+    <ul class="badges" aria-label="Registrations">
+      <li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><b>Udyam Registered</b><small>MSME, Govt. of India</small></span></li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg><span><b>Made in India</b><small>Borai, Durg (Chhattisgarh)</small></span></li>
+    </ul>
   </div>
+  <div class="wrap fbase"><span>© <span id="yr">2026</span> SMG Surgicals. All rights reserved.</span></div>
 </footer>
 
 <button class="chat-btn" id="chatBtn" aria-expanded="false" aria-controls="chat">
