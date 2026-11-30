@@ -29,7 +29,7 @@
 :root{color-scheme:light;--bg:#FFFFFF;--cream:#FAF8F4;--soft:#F6F6F4;--ink:#161616;--mute:#5C5C5C;--line:#E7E6E3;
 --slate:#2C4A6B;--brand:#2C4A6B;--teal:#2C4A6B;--teal-ink:#2C4A6B;--tint:#EAF0F6;--deep:#22394F}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:hidden}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 a{color:var(--teal-ink)}
@@ -258,8 +258,8 @@ footer a{color:#fff}
 .sform fieldset{border:0;padding:0;margin:0 0 18px}
 .sform legend{font-size:14px;font-weight:700;margin-bottom:10px;padding:0}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
-.seg label{margin:0;cursor:pointer}
-.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{margin:0;cursor:pointer;position:relative}
+.sform .seg input{position:absolute;left:0;top:0;width:1px;height:1px;min-height:0;padding:0;margin:0;border:0;opacity:0;pointer-events:none}
 .seg span{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);font-weight:700;font-size:14px;background:#fff}
 .seg input:checked+span{background:var(--brand);border-color:var(--brand);color:#fff}
 .seg input:focus-visible+span{outline:3px solid var(--brand);outline-offset:2px}
