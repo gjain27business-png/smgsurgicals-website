@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SMG Surgicals – Dashboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='2' y='2' width='96' height='96' rx='24' fill='%232C4A6B'/%3E%3Crect x='41' y='20' width='18' height='60' rx='9' fill='%23FBFAF7'/%3E%3Crect x='20' y='41' width='60' height='18' rx='9' fill='%23FBFAF7'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%233AA8C1'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#2C4A6B;--deep:#22394F;--tint:#EAF0F6;--ink:#18222D;--mute:#5B6774;--line:#E3E8EE;--bg:#F5F7FA;--ok:#1E7B4F;--warn:#B54708;--bad:#B42318}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif}
+button,input,select,textarea{font:inherit}
+a{color:var(--brand)}
+.hide{display:none!important}
+.btn{min-height:42px;padding:0 16px;border-radius:10px;border:0;background:var(--brand);color:#fff;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn:hover{background:var(--deep)}
+.btn.ghost{background:#fff;color:var(--brand);box-shadow:inset 0 0 0 1.5px #C9D4DF}
+.btn.ghost:hover{background:var(--tint)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:13.5px}
+.btn.danger{background:#fff;color:var(--bad);box-shadow:inset 0 0 0 1.5px #F1C0BA}
+:focus-visible{outline:3px solid #7FA3C6;outline-offset:2px}
+input,select,textarea{width:100%;min-height:42px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-size:13px;font-weight:700;margin:0 0 5px}
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lbox{width:min(400px,100%);background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 20px 50px rgba(44,74,107,.08)}
+.lbox h1{font-size:22px;margin:16px 0 4px}
+.lbox p{color:var(--mute);margin:0 0 20px}
+.lbox .f{margin-bottom:14px}
+.msg{font-size:14px;margin-top:12px}
+.msg.err{color:var(--bad)} .msg.ok{color:var(--ok)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--brand);text-decoration:none}
+.brand b{display:block;font-size:18px;font-weight:800;letter-spacing:.05em;line-height:1}
+.brand small{display:block;font-size:8.5px;font-weight:600;letter-spacing:.5em;margin-top:4px}
+/* layout */
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.hbar{max-width:1320px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.hbar .who{margin-left:auto;color:var(--mute);font-size:13.5px}
+.tabs{max-width:1320px;margin:0 auto;padding:0 20px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;background:none;padding:12px 14px;font-weight:700;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent}
+.tab[aria-selected="true"]{color:var(--brand);border-bottom-color:var(--brand)}
+.tab em{font-style:normal;background:var(--brand);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;margin-left:6px}
+main{max-width:1320px;margin:0 auto;padding:22px 20px 60px}
+h2{font-size:22px;margin:0 0 4px;color:var(--brand)}
+.sub{color:var(--mute);margin:0 0 18px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi span{display:block;font-size:12.5px;color:var(--mute);font-weight:700}
+.kpi b{display:block;font-size:28px;font-weight:800;color:var(--brand);line-height:1.2;margin-top:4px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{margin:0 0 12px;font-size:16px}
+.empty{color:var(--mute);font-size:14px;padding:10px 0}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:13.5px}
+.bar .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .track{display:block;background:var(--tint);border-radius:6px;height:12px;overflow:hidden}
+.bar .fill{display:block;background:var(--brand);height:100%;border-radius:6px}
+.bar .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.cols{display:flex;align-items:flex-end;gap:3px;height:160px;padding-top:8px}
+.cols div{flex:1;background:var(--brand);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.cols div:hover{background:#4C7AA6}
+.axis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute);margin-top:6px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.tools input[type=search]{max-width:280px}
+.tools select{max-width:190px}
+.tools .sp{margin-left:auto;display:flex;gap:8px}
+.list{display:grid;gap:10px}
+.row{background:#fff;border:1px solid var(--line);border-radius:14px}
+.row>button{width:100%;text-align:left;background:none;border:0;padding:14px 16px;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:center}
+@media(max-width:700px){.row>button{grid-template-columns:minmax(0,1fr) auto}.row>button .hm{display:none}}
+.row b{display:block}
+.row small{color:var(--mute);font-size:12.5px}
+.pill{font-size:12px;font-weight:800;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.p-New{background:#FEF0C7;color:#93370D}.p-Contacted,.p-Shortlisted{background:#E0EAFF;color:#2D3E9A}.p-Quoted,.p-Interviewed{background:#EDE7FB;color:#5B2DA3}.p-Won,.p-Hired{background:#DCFAE6;color:#085D3A}.p-Lost,.p-Rejected{background:#F2F4F7;color:#475467}
+.det{border-top:1px solid var(--line);padding:16px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+@media(max-width:800px){.det{grid-template-columns:minmax(0,1fr)}}
+.kv{display:grid;grid-template-columns:130px minmax(0,1fr);gap:6px 12px;font-size:14px}
+.kv dt{color:var(--mute);font-weight:700}
+.kv dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
+.edit{display:grid;gap:12px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.due{color:var(--warn);font-weight:800}
+.ctable{display:grid;gap:10px}
+.crow{display:grid;grid-template-columns:120px minmax(0,1.2fr) minmax(0,1.6fr) minmax(0,1fr) 40px;gap:8px;align-items:center}
+.crow.faqr{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 40px}
+.crow.badr{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px}
+@media(max-width:800px){.crow,.crow.faqr,.crow.badr{grid-template-columns:minmax(0,1fr)}}
+.x{min-height:40px;width:40px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--bad);font-size:18px;cursor:pointer}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;gap:12px}
+.q small{color:var(--mute)}
+.flag{color:var(--warn);font-weight:800;font-size:12.5px}
+.note{background:var(--tint);border-radius:12px;padding:12px 14px;font-size:14px;color:#2B3F55;margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section class="login" id="loginView">
+  <form class="lbox" id="loginForm">
+    <a class="brand" href="/" aria-label="SMG Surgicals website"><svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true"><rect x="2" y="2" width="96" height="96" rx="24" fill="#2C4A6B"/><rect x="41" y="20" width="18" height="60" rx="9" fill="#FBFAF7"/><rect x="20" y="41" width="60" height="18" rx="9" fill="#FBFAF7"/><circle cx="50" cy="50" r="5" fill="#3AA8C1"/></svg><span><b>SMG</b><small>SURGICALS</small></span></a>
+    <h1>Dashboard sign in</h1>
+    <p>For SMG Surgicals team only.</p>
+    <div class="f"><label for="em">Email</label><input id="em" type="email" autocomplete="username" required></div>
+    <div class="f"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></div>
+    <button class="btn" type="submit" style="width:100%;justify-content:center">Sign in</button>
+    <button class="btn ghost sm" type="button" id="forgot" style="margin-top:10px">Forgot password?</button>
+    <p class="msg" id="loginMsg" role="status"></p>
+  </form>
+</section>
+
+<!-- APP -->
+<div id="appView" class="hide">
+  <header>
+    <div class="hbar">
+      <a class="brand" href="/" target="_blank" rel="noopener"><svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true"><rect x="2" y="2" width="96" height="96" rx="24" fill="#2C4A6B"/><rect x="41" y="20" width="18" height="60" rx="9" fill="#FBFAF7"/><rect x="20" y="41" width="60" height="18" rx="9" fill="#FBFAF7"/><circle cx="50" cy="50" r="5" fill="#3AA8C1"/></svg><span><b>SMG</b><small>SURGICALS</small></span></a>
+      <strong style="color:var(--brand)">Dashboard</strong>
+      <span class="who" id="who"></span>
+      <button class="btn ghost sm" id="refresh">Refresh</button>
+      <button class="btn ghost sm" id="logout">Sign out</button>
+    </div>
+    <nav class="tabs" role="tablist" id="tabs">
+      <button class="tab" role="tab" data-v="overview" aria-selected="true">Overview</button>
+      <button class="tab" role="tab" data-v="leads" aria-selected="false">Leads <em id="cLeads" class="hide"></em></button>
+      <button class="tab" role="tab" data-v="apps" aria-selected="false">Applications <em id="cApps" class="hide"></em></button>
+      <button class="tab" role="tab" data-v="visitors" aria-selected="false">Visitors</button>
+      <button class="tab" role="tab" data-v="chat" aria-selected="false">Chatbot</button>
+      <button class="tab" role="tab" data-v="content" aria-selected="false">Website content</button>
+    </nav>
+  </header>
+  <main>
+    <section data-view="overview">
+      <h2>Overview</h2><p class="sub">Last 30 days unless stated.</p>
+      <div class="kpis" id="kpis"></div>
+      <div class="grid2">
+        <div class="card"><h3>Follow-ups due</h3><div id="dueList"></div></div>
+        <div class="card"><h3>Top requested products</h3><div id="topProducts"></div></div>
+        <div class="card"><h3>Latest leads</h3><div id="latestLeads"></div></div>
+        <div class="card"><h3>Partnership types</h3><div id="ptypes"></div></div>
+      </div>
+    </section>
+
+    <section data-view="leads" class="hide">
+      <h2>B2B leads</h2><p class="sub">Enquiries from the "Partner with SMG Surgicals" form.</p>
+      <div class="tools">
+        <input type="search" id="lq" placeholder="Search name, company, product…" aria-label="Search leads">
+        <select id="lf" aria-label="Filter by status"><option value="">All statuses</option></select>
+        <div class="sp"><button class="btn ghost sm" id="lcsv">Export CSV</button></div>
+      </div>
+      <div class="list" id="leadList"></div>
+    </section>
+
+    <section data-view="apps" class="hide">
+      <h2>Job applications</h2><p class="sub">From the Careers questionnaire.</p>
+      <div class="tools">
+        <input type="search" id="aq" placeholder="Search name, role, city…" aria-label="Search applications">
+        <select id="af" aria-label="Filter by status"><option value="">All statuses</option></select>
+        <div class="sp"><button class="btn ghost sm" id="acsv">Export CSV</button></div>
+      </div>
+      <div class="list" id="appList"></div>
+    </section>
+
+    <section data-view="visitors" class="hide">
+      <h2>Visitors</h2><p class="sub">Privacy-friendly counts: no cookies, no personal data.</p>
+      <div class="tools"><select id="vr" aria-label="Period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></div>
+      <div class="kpis" id="vkpis"></div>
+      <div class="card" style="margin-top:16px"><h3>Visits per day</h3><div class="cols" id="vdays"></div><div class="axis" id="vaxis"></div></div>
+      <div class="grid2">
+        <div class="card"><h3>Where visitors came from</h3><div id="vsrc"></div></div>
+        <div class="card"><h3>Device</h3><div id="vdev"></div></div>
+        <div class="card"><h3>Sections viewed</h3><div id="vsec"></div></div>
+        <div class="card"><h3>Region (time zone)</h3><div id="vreg"></div></div>
+        <div class="card"><h3>Clicks</h3><div id="vclk"></div></div>
+      </div>
+    </section>
+
+    <section data-view="chat" class="hide">
+      <h2>Chatbot questions</h2><p class="sub">What visitors ask "Ask SMG". Unanswered questions are your training list.</p>
+      <div class="grid2" style="margin-top:0">
+        <div class="card"><h3>Most asked</h3><div id="ctop"></div></div>
+        <div class="card"><h3>Unanswered <span class="flag" id="cun"></span></h3><div id="cunl" class="list"></div></div>
+      </div>
+      <div class="card" style="margin-top:16px"><h3>All recent questions</h3><div id="call" class="list"></div></div>
+    </section>
+
+    <section data-view="content" class="hide">
+      <h2>Website content</h2><p class="sub">Changes show on www.smgsurgicals.com after you save. Leave a list empty and save to go back to the website's built-in version.</p>
+      <div class="note">Tip: keep product names short. Icons: balls, pads, buds, bale, swab, gauze, bandage, pad, dressing, plus.</div>
+      <div class="card"><h3>Product range (supplied through network)</h3><div class="ctable" id="edProducts"></div>
+        <div class="acts" style="margin-top:12px"><button class="btn ghost sm" data-add="products">+ Add product</button><button class="btn sm" data-save="products_range">Save products</button><span class="msg" data-msg="products_range"></span></div></div>
+      <div class="card" style="margin-top:16px"><h3>FAQ</h3><div class="ctable" id="edFaq"></div>
+        <div class="acts" style="margin-top:12px"><button class="btn ghost sm" data-add="faq">+ Add question</button><button class="btn sm" data-save="faq">Save FAQ</button><span class="msg" data-msg="faq"></span></div></div>
+      <div class="card" style="margin-top:16px"><h3>Registration badges (footer)</h3><div class="ctable" id="edBadges"></div>
+        <div class="acts" style="margin-top:12px"><button class="btn ghost sm" data-add="badges">+ Add badge</button><button class="btn sm" data-save="badges">Save badges</button><span class="msg" data-msg="badges"></span></div></div>
+    </section>
+  </main>
+</div>
+
+<script src="../config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+  const CFG = window.SMG_CONFIG || {};
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const lm = $('loginMsg');
+  if (!CFG.supabaseUrl || !CFG.supabaseAnonKey || !window.supabase) {
+    lm.className = 'msg err';
+    lm.textContent = 'The dashboard is not connected yet. Add the Supabase URL and anon key to config.js.';
+  }
+  const sb = (CFG.supabaseUrl && window.supabase) ? window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey) : null;
+
+  const LEAD_ST = ['New', 'Contacted', 'Quoted', 'Won', 'Lost'];
+  const APP_ST = ['New', 'Shortlisted', 'Interviewed', 'Hired', 'Rejected'];
+  const D = { leads: [], apps: [], events: [], chat: [], content: {} };
+  const today = () => new Date().toISOString().slice(0, 10);
+  const fmt = (d) => new Date(d).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const daysAgo = (n) => new Date(Date.now() - n * 864e5).toISOString();
+  const count = (arr, f) => { const m = new Map(); arr.forEach((x) => { const k = f(x); if (k) m.set(k, (m.get(k) || 0) + 1); }); return [...m.entries()].sort((a, b) => b[1] - a[1]); };
+  const bars = (pairs, max = 8, nice = (k) => k) => {
+    if (!pairs.length) return '<p class="empty">No data yet.</p>';
+    const top = pairs.slice(0, max), m = top[0][1];
+    return '<div class="bars">' + top.map(([k, n]) => `<div class="bar"><span class="t" title="${esc(nice(k))}">${esc(nice(k))}</span><span class="track"><span class="fill" style="width:${Math.max(3, n / m * 100)}%"></span></span><span class="n">${n}</span></div>`).join('') + '</div>';
+  };
+
+  /* ---------- auth ---------- */
+  const showApp = async (session) => {
+    const { data, error } = await sb.from('admins').select('email').limit(1);
+    if (error || !data || !data.length) { await sb.auth.signOut(); lm.className = 'msg err'; lm.textContent = 'This account is not on the admin list.'; return; }
+    $('who').textContent = session.user.email;
+    $('loginView').classList.add('hide'); $('appView').classList.remove('hide');
+    loadAll();
+  };
+  $('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault(); if (!sb) return;
+    lm.className = 'msg'; lm.textContent = 'Signing in…';
+    const { data, error } = await sb.auth.signInWithPassword({ email: $('em').value.trim(), password: $('pw').value });
+    if (error) { lm.className = 'msg err'; lm.textContent = 'Wrong email or password.'; return; }
+    lm.textContent = ''; showApp(data.session);
+  });
+  $('forgot').addEventListener('click', async () => {
+    if (!sb) return;
+    const em = $('em').value.trim(); if (!em) { lm.className = 'msg err'; lm.textContent = 'Type your email first.'; return; }
+    await sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + '/admin/' });
+    lm.className = 'msg ok'; lm.textContent = 'If this email is registered, a reset link has been sent.';
+  });
+  $('logout').addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });
+  $('refresh').addEventListener('click', () => loadAll());
+  if (sb) {
+    sb.auth.onAuthStateChange(async (ev) => {
+      if (ev === 'PASSWORD_RECOVERY') {
+        const np = prompt('Enter a new password (at least 8 characters):');
+        if (np && np.length >= 8) { await sb.auth.updateUser({ password: np }); alert('Password updated.'); }
+      }
+    });
+    sb.auth.getSession().then(({ data }) => { if (data.session) showApp(data.session); });
+  }
+
+  /* ---------- tabs ---------- */
+  $('tabs').addEventListener('click', (e) => {
+    const t = e.target.closest('.tab'); if (!t) return;
+    document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', String(b === t)));
+    document.querySelectorAll('main section[data-view]').forEach((s) => s.classList.toggle('hide', s.dataset.view !== t.dataset.v));
+  });
+
+  /* ---------- data ---------- */
+  const loadAll = async () => {
+    const [l, a, ev, c, ct] = await Promise.all([
+      sb.from('leads').select('*').order('created_at', { ascending: false }).limit(1000),
+      sb.from('applications').select('*').order('created_at', { ascending: false }).limit(1000),
+      sb.from('page_events').select('created_at,event,label,source,device,region,session').gte('created_at', daysAgo(90)).order('created_at', { ascending: false }).limit(20000),
+      sb.from('chat_logs').select('*').gte('created_at', daysAgo(90)).order('created_at', { ascending: false }).limit(2000),
+      sb.from('site_content').select('key,value')
+    ]);
+    D.leads = l.data || []; D.apps = a.data || []; D.events = ev.data || []; D.chat = c.data || [];
+    D.content = Object.fromEntries((ct.data || []).map((r) => [r.key, r.value]));
+    renderOverview(); renderLeads(); renderApps(); renderVisitors(); renderChat(); renderContent();
+  };
+
+  /* ---------- overview ---------- */
+  const renderOverview = () => {
+    const since = daysAgo(30);
+    const views = D.events.filter((e) => e.event === 'view' && e.created_at >= since);
+    const newLeads = D.leads.filter((x) => x.status === 'New').length;
+    const open = D.leads.filter((x) => !['Won', 'Lost'].includes(x.status)).length;
+    const newApps = D.apps.filter((x) => x.status === 'New').length;
+    const qr = views.filter((e) => e.source === 'card').length;
+    const un = D.chat.filter((x) => !x.answered && x.created_at >= since).length;
+    $('kpis').innerHTML = [['New leads', newLeads], ['Open leads', open], ['New applications', newApps], ['Visits (30 days)', views.length], ['Visits from card QR', qr], ['Unanswered chat', un]]
+      .map(([t, n]) => `<div class="kpi"><span>${t}</span><b>${n}</b></div>`).join('');
+    $('cLeads').textContent = newLeads; $('cLeads').classList.toggle('hide', !newLeads);
+    $('cApps').textContent = newApps; $('cApps').classList.toggle('hide', !newApps);
+    const due = D.leads.filter((x) => x.follow_up && x.follow_up <= today() && !['Won', 'Lost'].includes(x.status)).sort((a, b) => a.follow_up.localeCompare(b.follow_up));
+    $('dueList').innerHTML = due.length ? '<div class="bars">' + due.slice(0, 8).map((x) => `<div class="bar" style="grid-template-columns:minmax(0,1fr) auto"><span class="t"><b>${esc(x.company || x.name)}</b> · ${esc(x.product || '')}</span><span class="due">${esc(x.follow_up)}</span></div>`).join('') + '</div>' : '<p class="empty">Nothing due. Good work.</p>';
+    $('topProducts').innerHTML = bars(count(D.leads, (x) => (x.product || '').trim()));
+    $('ptypes').innerHTML = bars(count(D.leads, (x) => x.partnership));
+    $('latestLeads').innerHTML = D.leads.length ? '<div class="bars">' + D.leads.slice(0, 6).map((x) => `<div class="bar" style="grid-template-columns:minmax(0,1fr) auto"><span class="t"><b>${esc(x.company || x.name)}</b> · ${esc(x.partnership || '')}</span><span class="pill p-${esc(x.status)}">${esc(x.status)}</span></div>`).join('') + '</div>' : '<p class="empty">No leads yet. They appear here when someone fills the B2B form.</p>';
+  };
+
+  /* ---------- leads & applications ---------- */
+  const fillStatus = (sel, list) => { if (sel.options.length > 1) return; list.forEach((s) => sel.insertAdjacentHTML('beforeend', `<option>${s}</option>`)); };
+  const listView = (opts) => {
+    const { rows, el, q, f, statuses, title, sub, meta, fields, table, hasFollow } = opts;
+    fillStatus(f, statuses);
+    const draw = () => {
+      const term = q.value.trim().toLowerCase(), st = f.value;
+      const list = rows().filter((x) => (!st || x.status === st) && (!term || JSON.stringify(x).toLowerCase().includes(term)));
+      el.innerHTML = list.length ? list.map((x) => `<div class="row" data-id="${x.id}">
+        <button type="button" aria-expanded="false"><span><b>${esc(title(x))}</b><small>${esc(sub(x))}</small></span><span class="hm"><small>${esc(meta(x))}</small></span><span class="hm"><small>${fmt(x.created_at)}</small></span><span class="pill p-${esc(x.status)}">${esc(x.status)}</span></button>
+        <div class="det hide">
+          <dl class="kv">${fields.map(([k, t]) => x[k] ? `<dt>${t}</dt><dd>${k === 'resume_link' && /^https?:\/\//.test(x[k]) ? `<a href="${esc(x[k])}" target="_blank" rel="noopener">Open resume</a>` : esc(x[k])}</dd>` : '').join('')}</dl>
+          <div class="edit">
+            <div><label>Status</label><select data-k="status">${statuses.map((s) => `<option${s === x.status ? ' selected' : ''}>${s}</option>`).join('')}</select></div>
+            ${hasFollow ? `<div><label>Follow-up date</label><input type="date" data-k="follow_up" value="${esc(x.follow_up || '')}"></div>` : ''}
+            <div><label>Notes</label><textarea data-k="notes">${esc(x.notes || '')}</textarea></div>
+            <div class="acts"><button class="btn sm" data-act="save">Save</button>${x.email ? `<a class="btn ghost sm" href="mailto:${esc(x.email)}?subject=${encodeURIComponent('SMG Surgicals – ' + (x.product || x.role || 'your enquiry'))}">Reply by email</a>` : ''}${x.phone ? `<a class="btn ghost sm" href="https://wa.me/${esc(String(x.phone).replace(/\D/g, '').replace(/^(\d{10})$/, '91$1'))}" target="_blank" rel="noopener">WhatsApp</a>` : ''}<span class="msg" data-m></span></div>
+          </div>
+        </div></div>`).join('') : '<p class="empty">Nothing here yet.</p>';
+    };
+    el.addEventListener('click', async (e) => {
+      const row = e.target.closest('.row'); if (!row) return;
+      if (e.target.closest('.row>button')) { const d = row.querySelector('.det'); d.classList.toggle('hide'); row.querySelector('.row>button').setAttribute('aria-expanded', String(!d.classList.contains('hide'))); return; }
+      if (e.target.dataset.act === 'save') {
+        const patch = {}; row.querySelectorAll('[data-k]').forEach((i) => { patch[i.dataset.k] = i.value || null; });
+        const m = row.querySelector('[data-m]'); m.className = 'msg'; m.textContent = 'Saving…';
+        const { error } = await sb.from(table).update(patch).eq('id', row.dataset.id);
+        if (error) { m.className = 'msg err'; m.textContent = 'Could not save.'; return; }
+        Object.assign(rows().find((x) => String(x.id) === row.dataset.id), patch);
+        m.className = 'msg ok'; m.textContent = 'Saved.'; renderOverview();
+        row.querySelector('.pill').className = 'pill p-' + patch.status; row.querySelector('.pill').textContent = patch.status;
+      }
+    });
+    q.addEventListener('input', draw); f.addEventListener('change', draw);
+    return draw;
+  };
+  const leadFields = [['company', 'Company'], ['partnership', 'Partnership'], ['product', 'Product'], ['volume', 'Monthly volume'], ['location', 'Location'], ['email', 'Email'], ['phone', 'Phone'], ['message', 'Message'], ['source', 'Came from']];
+  const appFields = [['role', 'Role'], ['phone', 'Phone'], ['email', 'Email'], ['city', 'City'], ['qualification', 'Qualification'], ['experience', 'Experience'], ['current_job', 'Current job'], ['notice', 'Notice period'], ['why', 'Why SMG'], ['resume_link', 'Resume']];
+  const renderLeads = listView({ rows: () => D.leads, el: $('leadList'), q: $('lq'), f: $('lf'), statuses: LEAD_ST, table: 'leads', hasFollow: true,
+    title: (x) => x.company || x.name, sub: (x) => x.name + (x.location ? ' · ' + x.location : ''), meta: (x) => [x.partnership, x.product].filter(Boolean).join(' · '), fields: leadFields });
+  const renderApps = listView({ rows: () => D.apps, el: $('appList'), q: $('aq'), f: $('af'), statuses: APP_ST, table: 'applications', hasFollow: false,
+    title: (x) => x.name, sub: (x) => [x.city, x.experience].filter(Boolean).join(' · '), meta: (x) => x.role || '', fields: appFields });
+
+  const csv = (rows, name) => {
+    if (!rows.length) return;
+    const keys = Object.keys(rows[0]);
+    const out = [keys.join(',')].concat(rows.map((r) => keys.map((k) => '"' + String(r[k] ?? '').replace(/"/g, '""') + '"').join(','))).join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + out], { type: 'text/csv' })); a.download = name + '-' + today() + '.csv'; a.click();
+  };
+  $('lcsv').addEventListener('click', () => csv(D.leads, 'smg-leads'));
+  $('acsv').addEventListener('click', () => csv(D.apps, 'smg-applications'));
+
+  /* ---------- visitors ---------- */
+  const SRC = { card: 'Business card QR', google: 'Google', whatsapp: 'WhatsApp', direct: 'Direct / typed', linkedin: 'LinkedIn', instagram: 'Instagram', facebook: 'Facebook', bing: 'Bing' };
+  const SEC = { about: 'About', process: 'Process', products: 'Products', why: 'Why SMG', buyers: 'Who we supply', partner: 'Partner with us', location: 'Location', careers: 'Careers', faq: 'FAQ', contact: 'Contact' };
+  const renderVisitors = () => {
+    const n = +$('vr').value, since = daysAgo(n);
+    const ev = D.events.filter((e) => e.created_at >= since);
+    const views = ev.filter((e) => e.event === 'view');
+    const sessions = new Set(views.map((e) => e.session)).size;
+    const subs = ev.filter((e) => e.event === 'submit').length;
+    $('vkpis').innerHTML = [['Visits', views.length], ['Unique visitors', sessions], ['From card QR', views.filter((e) => e.source === 'card').length], ['From Google', views.filter((e) => e.source === 'google').length], ['On phones', views.length ? Math.round(views.filter((e) => e.device === 'phone').length / views.length * 100) + '%' : '0%'], ['Forms submitted', subs]]
+      .map(([t, v]) => `<div class="kpi"><span>${t}</span><b>${v}</b></div>`).join('');
+    const days = [];
+    for (let i = n - 1; i >= 0; i--) { const d = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); days.push([d, views.filter((e) => e.created_at.slice(0, 10) === d).length]); }
+    const mx = Math.max(1, ...days.map((d) => d[1]));
+    $('vdays').innerHTML = days.map(([d, c]) => `<div style="height:${c / mx * 100}%" title="${d}: ${c} visits"></div>`).join('');
+    $('vaxis').innerHTML = `<span>${days[0][0]}</span><span>${days[days.length - 1][0]}</span>`;
+    $('vsrc').innerHTML = bars(count(views, (e) => e.source || 'direct'), 8, (k) => SRC[k] || k);
+    $('vdev').innerHTML = bars(count(views, (e) => e.device));
+    $('vsec').innerHTML = bars(count(ev.filter((e) => e.event === 'section'), (e) => e.label), 10, (k) => SEC[k] || k);
+    $('vreg').innerHTML = bars(count(views, (e) => e.region), 8);
+    $('vclk').innerHTML = bars(count(ev.filter((e) => e.event === 'click'), (e) => e.label), 10);
+  };
+  $('vr').addEventListener('change', renderVisitors);
+
+  /* ---------- chatbot ---------- */
+  const renderChat = () => {
+    $('ctop').innerHTML = bars(count(D.chat, (x) => x.question.trim().toLowerCase()), 10);
+    const un = D.chat.filter((x) => !x.answered);
+    $('cun').textContent = un.length ? '(' + un.length + ')' : '';
+    const item = (x) => `<div class="q"><span>${esc(x.question)}</span><small>${fmt(x.created_at)}${x.answered ? '' : ' · <span class="flag">unanswered</span>'}</small></div>`;
+    $('cunl').innerHTML = un.length ? un.slice(0, 30).map(item).join('') : '<p class="empty">No unanswered questions.</p>';
+    $('call').innerHTML = D.chat.length ? D.chat.slice(0, 60).map(item).join('') : '<p class="empty">No questions yet.</p>';
+  };
+
+  /* ---------- content editor ---------- */
+  const ICONS = ['balls', 'pads', 'buds', 'bale', 'swab', 'gauze', 'bandage', 'pad', 'dressing', 'plus'];
+  const DEF = {
+    products_range: [
+      { icon: 'balls', name: 'Cotton balls', desc: 'For medical and cosmetic use', cat: 'Cotton' }, { icon: 'pads', name: 'Cotton pads', desc: 'Round and square pads', cat: 'Cotton' },
+      { icon: 'buds', name: 'Cotton buds & swabs', desc: 'Cotton-tipped applicators', cat: 'Cotton' }, { icon: 'bale', name: 'Absorbent cotton, bulk', desc: 'Loose cotton for converters', cat: 'Cotton' },
+      { icon: 'swab', name: 'Gauze swabs', desc: 'Folded gauze pieces', cat: 'Gauze' }, { icon: 'gauze', name: 'Gauze than & rolls', desc: 'Bleached absorbent gauze', cat: 'Gauze' },
+      { icon: 'bandage', name: 'Roller bandages', desc: 'Cotton bandages in various widths', cat: 'Bandages & dressings' }, { icon: 'pad', name: 'Gamgee & dressing pads', desc: 'Cotton wool with gauze cover', cat: 'Bandages & dressings' },
+      { icon: 'dressing', name: 'Surgical dressings', desc: 'Ready-to-use wound dressings', cat: 'Bandages & dressings' }],
+    faq: [], badges: [{ title: 'Udyam Registered', sub: 'MSME, Govt. of India' }, { title: 'Made in India', sub: 'Borai, Durg (Chhattisgarh)' }]
+  };
+  const ED = { products: [], faq: [], badges: [] };
+  const drawEd = () => {
+    $('edProducts').innerHTML = ED.products.map((p, i) => `<div class="crow" data-i="${i}"><select data-f="icon" aria-label="Icon">${ICONS.map((o) => `<option${o === p.icon ? ' selected' : ''}>${o}</option>`).join('')}</select><input data-f="name" value="${esc(p.name)}" placeholder="Product name" aria-label="Product name"><input data-f="desc" value="${esc(p.desc)}" placeholder="Short description" aria-label="Description"><input data-f="cat" value="${esc(p.cat)}" placeholder="Category" aria-label="Category"><button class="x" data-del="products" aria-label="Remove">×</button></div>`).join('');
+    $('edFaq').innerHTML = ED.faq.length ? ED.faq.map((f, i) => `<div class="crow faqr" data-i="${i}"><input data-f="q" value="${esc(f.q)}" placeholder="Question" aria-label="Question"><textarea data-f="a" placeholder="Answer" aria-label="Answer">${esc(f.a)}</textarea><button class="x" data-del="faq" aria-label="Remove">×</button></div>`).join('') : '<p class="empty">The website uses its built-in FAQ. Add questions here to replace it.</p>';
+    $('edBadges').innerHTML = ED.badges.map((b, i) => `<div class="crow badr" data-i="${i}"><input data-f="title" value="${esc(b.title)}" placeholder="Badge title" aria-label="Badge title"><input data-f="sub" value="${esc(b.sub)}" placeholder="Small text" aria-label="Small text"><button class="x" data-del="badges" aria-label="Remove">×</button></div>`).join('');
+  };
+  const renderContent = () => {
+    ED.products = JSON.parse(JSON.stringify(D.content.products_range || DEF.products_range));
+    ED.faq = JSON.parse(JSON.stringify(D.content.faq || DEF.faq));
+    ED.badges = JSON.parse(JSON.stringify(D.content.badges || DEF.badges));
+    drawEd();
+  };
+  const listOf = { products: 'products', faq: 'faq', badges: 'badges' };
+  document.querySelector('[data-view="content"]').addEventListener('input', (e) => {
+    const row = e.target.closest('[data-i]'); if (!row || !e.target.dataset.f) return;
+    const box = row.parentElement.id === 'edProducts' ? 'products' : row.parentElement.id === 'edFaq' ? 'faq' : 'badges';
+    ED[box][+row.dataset.i][e.target.dataset.f] = e.target.value;
+  });
+  document.querySelector('[data-view="content"]').addEventListener('click', async (e) => {
+    const add = e.target.dataset.add, del = e.target.dataset.del, sv = e.target.dataset.save;
+    if (add) { ED[add].push(add === 'products' ? { icon: 'plus', name: '', desc: '', cat: '' } : add === 'faq' ? { q: '', a: '' } : { title: '', sub: '' }); drawEd(); }
+    if (del) { ED[del].splice(+e.target.closest('[data-i]').dataset.i, 1); drawEd(); }
+    if (sv) {
+      const m = document.querySelector(`[data-msg="${sv}"]`); m.className = 'msg'; m.textContent = 'Saving…';
+      const box = sv === 'products_range' ? 'products' : sv;
+      const clean = ED[box].filter((x) => Object.values(x).some((v) => String(v).trim() && !ICONS.includes(v)));
+      const res = clean.length
+        ? await sb.from('site_content').upsert({ key: sv, value: clean, updated_at: new Date().toISOString() })
+        : await sb.from('site_content').delete().eq('key', sv);
+      if (res.error) { m.className = 'msg err'; m.textContent = 'Could not save.'; return; }
+      m.className = 'msg ok'; m.textContent = clean.length ? 'Saved. Live on the website now.' : 'Reset to the website default.';
+    }
+  });
+}
+</script>
+</body>
+</html>

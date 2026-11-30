@@ -244,6 +244,40 @@ footer a{color:#fff}
 .faq summary::after{content:"";position:absolute;right:8px;top:50%;width:12px;height:12px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
 .faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
 .faq details p{color:var(--mute);padding:0 0 22px;max-width:70ch}
+/* forms */
+.formband{border-top:1px solid var(--line)}
+#careers{background:#F7F9FB}
+.fsplit{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:start}
+@media(max-width:900px){.fsplit{grid-template-columns:minmax(0,1fr)}}
+.ptypes{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.ptypes li{display:grid;grid-template-columns:10px minmax(0,1fr);column-gap:12px}
+.ptypes li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand);margin-top:8px;grid-row:1/3}
+.ptypes b{font-size:16px}
+.ptypes span{color:var(--mute);font-size:14.5px}
+.sform{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px);box-shadow:0 14px 40px rgba(44,74,107,.07)}
+.sform fieldset{border:0;padding:0;margin:0 0 18px}
+.sform legend{font-size:14px;font-weight:700;margin-bottom:10px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{margin:0;cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);font-weight:700;font-size:14px;background:#fff}
+.seg input:checked+span{background:var(--brand);border-color:var(--brand);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--brand);outline-offset:2px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.g2 .full{grid-column:1/-1}
+@media(max-width:600px){.g2{grid-template-columns:minmax(0,1fr)}}
+.sform label{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px;color:var(--ink)}
+.sform input,.sform select,.sform textarea{width:100%;min-height:48px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:16px Manrope,sans-serif}
+.sform textarea{min-height:110px;resize:vertical}
+.sform input:focus,.sform select:focus,.sform textarea:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 4px var(--tint)}
+.sform [aria-invalid="true"]{border-color:#B42318}
+.fact{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-top:20px}
+.fnote{font-size:13.5px;color:var(--mute)}
+.ferr{margin:12px 0 0;color:#B42318;font-weight:600;font-size:14px}
+.sdone{text-align:center;padding:24px 8px}
+.sdone .tick{width:56px;height:56px;border-radius:50%;background:var(--tint);display:grid;place-items:center;margin:0 auto 14px}
+.sdone h3{font-size:22px}
+.sdone p{color:var(--mute);margin-top:8px}
 </style>
 </head>
 <body>
@@ -260,7 +294,9 @@ footer a{color:#fff}
       <a href="#process">Process</a>
       <a href="#products">Products</a>
       <a href="#buyers">Who we supply</a>
+      <a href="#partner">Partner with us</a>
       <a href="#location">Location</a>
+      <a href="#careers">Careers</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-main" href="#contact">Contact us</a>
@@ -477,21 +513,21 @@ footer a{color:#fff}
         <h3>Absorbent cotton wool rolls</h3>
         <p>Soft, white, highly absorbent cotton rolls in hospital and retail pack sizes.</p>
         <ul class="pc-list"><li>Hospital rolls</li><li>Retail rolls</li><li>Bulk supply</li></ul>
-        <a class="pc-enq" href="mailto:smgsurgicals@gmail.com?subject=Enquiry%3A%20Absorbent%20cotton%20wool%20rolls">Enquire about this product <span aria-hidden="true">→</span></a>
+        <a class="pc-enq" href="#partner" data-product="Absorbent cotton wool rolls">Enquire about this product <span aria-hidden="true">→</span></a>
       </article>
       <article class="pcard">
         <div class="pc-top"><span class="badge">Manufactured by SMG</span><svg width="64" height="64" viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#24405D"/><path d="M16 22l8 6 8-6 8 6 8-6 8 6v22l-8-6-8 6-8-6-8 6-8-6Z" fill="#2C4A6B" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M16 40l8 6 8-6 8 6 8-6 8 6" fill="none" stroke="#2C4A6B" stroke-width="2" stroke-linejoin="round"/></svg></div>
         <h3>Zig-zag (pleated) cotton</h3>
         <p>Pleated absorbent cotton that is easy to tear off in clean, measured pieces.</p>
         <ul class="pc-list"><li>Pleated packs</li><li>Easy tear-off</li><li>Hygienic packing</li></ul>
-        <a class="pc-enq" href="mailto:smgsurgicals@gmail.com?subject=Enquiry%3A%20Zig-zag%20cotton">Enquire about this product <span aria-hidden="true">→</span></a>
+        <a class="pc-enq" href="#partner" data-product="Zig-zag (pleated) cotton">Enquire about this product <span aria-hidden="true">→</span></a>
       </article>
     </div>
 
     <div class="net">
       <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#fff"/><g fill="none" stroke="#161616" stroke-width="1.8" stroke-linecap="round"><circle cx="24" cy="24" r="4"/><circle cx="12" cy="14" r="3"/><circle cx="36" cy="14" r="3"/><circle cx="12" cy="34" r="3"/><circle cx="36" cy="34" r="3"/><path d="M15 16l6 5M33 16l-6 5M15 32l6-5M33 32l-6-5"/></g><circle cx="24" cy="24" r="1.8" fill="#2C4A6B"/></svg>
       <div><b>The complete cotton range, through our network</b><span>Beyond what we manufacture, we supply the major cotton-based medical products. Tell us your requirement and we will source, pack and deliver.</span></div>
-      <a class="btn btn-main" href="mailto:smgsurgicals@gmail.com?subject=Product%20requirement">Send your requirement</a>
+      <a class="btn btn-main" href="#partner" data-track="cta_requirement">Send your requirement</a>
     </div>
 
     <div class="tabs" role="group" aria-label="Filter products" id="tabs"></div>
@@ -518,6 +554,48 @@ footer a{color:#fff}
     <p class="kicker">Who we supply</p>
     <h2>Built for regular, reliable bulk supply</h2>
     <div class="grid3" id="buyergrid"></div>
+  </div>
+</section>
+
+<section class="band formband" id="partner">
+  <div class="wrap fsplit">
+    <div>
+      <p class="kicker">B2B Connect</p>
+      <h2>Partner with SMG Surgicals</h2>
+      <p class="lede">Whether you need a manufacturing partner, your own brand of cotton products, or steady bulk supply, tell us what you are planning and our team will get back to you.</p>
+      <ul class="ptypes">
+        <li><b>Contract manufacturing</b><span>We produce absorbent cotton to your specification.</span></li>
+        <li><b>Private label / OEM</b><span>Your brand, packed and supplied by us.</span></li>
+        <li><b>Bulk supply</b><span>Regular monthly supply for hospitals and institutions.</span></li>
+        <li><b>Distributorship</b><span>Represent SMG products in your region.</span></li>
+        <li><b>Export</b><span>Indian cotton medical products for overseas buyers.</span></li>
+      </ul>
+    </div>
+    <form class="sform" id="leadForm" novalidate>
+      <fieldset>
+        <legend>Partnership type</legend>
+        <div class="seg" id="ptypeSeg">
+          <label><input type="radio" name="partnership" value="Contract manufacturing" checked><span>Contract manufacturing</span></label>
+          <label><input type="radio" name="partnership" value="Private label / OEM"><span>Private label / OEM</span></label>
+          <label><input type="radio" name="partnership" value="Bulk supply"><span>Bulk supply</span></label>
+          <label><input type="radio" name="partnership" value="Distributorship"><span>Distributorship</span></label>
+          <label><input type="radio" name="partnership" value="Export"><span>Export</span></label>
+        </div>
+      </fieldset>
+      <div class="g2">
+        <div><label for="l-name">Your name *</label><input id="l-name" name="name" autocomplete="name" required maxlength="120"></div>
+        <div><label for="l-company">Company</label><input id="l-company" name="company" autocomplete="organization" maxlength="160"></div>
+        <div><label for="l-email">Email *</label><input id="l-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+        <div><label for="l-phone">Phone / WhatsApp</label><input id="l-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+        <div><label for="l-product">Product</label><input id="l-product" name="product" list="productList" placeholder="e.g. Absorbent cotton rolls" maxlength="160"></div>
+        <div><label for="l-volume">Monthly volume</label><input id="l-volume" name="volume" placeholder="e.g. 2,000 kg / 10,000 packs" maxlength="120"></div>
+        <div class="full"><label for="l-location">City and country</label><input id="l-location" name="location" maxlength="120"></div>
+        <div class="full"><label for="l-message">Tell us more</label><textarea id="l-message" name="message" maxlength="3000" placeholder="Specifications, packing, delivery location, timelines"></textarea></div>
+      </div>
+      <datalist id="productList"></datalist>
+      <div class="fact"><button class="btn btn-main" type="submit">Send requirement</button><span class="fnote">We reply personally. Your details are used only to respond to you.</span></div>
+      <p class="ferr" role="alert" hidden></p>
+    </form>
   </div>
 </section>
 
@@ -585,6 +663,45 @@ footer a{color:#fff}
   </div>
 </section>
 
+<section class="band formband" id="careers">
+  <div class="wrap fsplit">
+    <div>
+      <p class="kicker">Careers</p>
+      <h2>Build SMG Surgicals with us</h2>
+      <p class="lede">We are building our team in Durg, Chhattisgarh. If you want to grow with a new manufacturing company in healthcare, send us your profile.</p>
+      <ul class="ptypes">
+        <li><b>Production &amp; operations</b><span>Machine operators, helpers, supervisors</span></li>
+        <li><b>Quality</b><span>Quality checks and documentation</span></li>
+        <li><b>Sales &amp; business development</b><span>Distributors, hospitals, institutions</span></li>
+        <li><b>Accounts &amp; administration</b><span>Billing, dispatch, office</span></li>
+      </ul>
+    </div>
+    <form class="sform" id="jobForm" novalidate>
+      <div class="g2">
+        <div><label for="j-name">Full name *</label><input id="j-name" name="name" autocomplete="name" required maxlength="120"></div>
+        <div><label for="j-phone">Phone *</label><input id="j-phone" name="phone" type="tel" autocomplete="tel" required maxlength="40"></div>
+        <div><label for="j-email">Email</label><input id="j-email" name="email" type="email" autocomplete="email" maxlength="160"></div>
+        <div><label for="j-city">Current city</label><input id="j-city" name="city" maxlength="120"></div>
+        <div><label for="j-role">Role you are applying for *</label>
+          <select id="j-role" name="role" required>
+            <option value="">Choose a role</option>
+            <option>Production &amp; operations</option><option>Quality</option><option>Sales &amp; business development</option><option>Accounts &amp; administration</option><option>Other</option>
+          </select></div>
+        <div><label for="j-exp">Experience</label>
+          <select id="j-exp" name="experience"><option value="">Select</option><option>Fresher</option><option>Less than 1 year</option><option>1–3 years</option><option>3–5 years</option><option>5+ years</option></select></div>
+        <div><label for="j-qual">Highest qualification</label><input id="j-qual" name="qualification" maxlength="160"></div>
+        <div><label for="j-notice">Notice period</label>
+          <select id="j-notice" name="notice"><option value="">Select</option><option>Can join immediately</option><option>15 days</option><option>1 month</option><option>2–3 months</option></select></div>
+        <div class="full"><label for="j-current">Current job (company and role)</label><input id="j-current" name="current_job" maxlength="200"></div>
+        <div class="full"><label for="j-why">Why do you want to join SMG Surgicals?</label><textarea id="j-why" name="why" maxlength="3000"></textarea></div>
+        <div class="full"><label for="j-resume">Resume link (Google Drive, optional)</label><input id="j-resume" name="resume_link" type="url" placeholder="https://drive.google.com/…" maxlength="500"></div>
+      </div>
+      <div class="fact"><button class="btn btn-main" type="submit">Submit application</button><span class="fnote">We will get back to you after reviewing your profile.</span></div>
+      <p class="ferr" role="alert" hidden></p>
+    </form>
+  </div>
+</section>
+
 <section class="band faq" id="faq">
   <div class="wrap">
     <p class="kicker">FAQ</p>
@@ -606,7 +723,7 @@ footer a{color:#fff}
       <p class="kicker">Contact</p>
       <h2>Let's talk about your requirement</h2>
       <p class="lede">Share your product, quantity and delivery location. We will get back to you personally with availability and a quotation.</p>
-      <div class="cta"><a class="btn btn-main" href="mailto:smgsurgicals@gmail.com?subject=Enquiry%20for%20SMG%20Surgicals">Send an enquiry</a></div>
+      <div class="cta"><a class="btn btn-main" href="#partner" data-track="cta_contact">Send an enquiry</a></div>
     </div>
     <div class="reach">
       <a class="rc" href="mailto:smgsurgicals@gmail.com"><span class="ci"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2C4A6B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg></span><span><b>Email</b><span>smgsurgicals@gmail.com</span></span></a>
@@ -646,9 +763,58 @@ footer a{color:#fff}
   <small>For prices and orders, please email smgsurgicals@gmail.com</small>
 </section>
 
+<script src="config.js"></script>
 <script>
 {
   const EMAIL = 'smgsurgicals@gmail.com';
+  /* ---------- connection to Supabase (filled in config.js) ---------- */
+  const CFG = window.SMG_CONFIG || {};
+  const LIVE = !!(CFG.supabaseUrl && CFG.supabaseAnonKey);
+  const api = (path, opts = {}) => fetch(CFG.supabaseUrl.replace(/\/$/, '') + '/rest/v1/' + path, {
+    ...opts,
+    headers: { apikey: CFG.supabaseAnonKey, Authorization: 'Bearer ' + CFG.supabaseAnonKey, 'Content-Type': 'application/json', Prefer: 'return=minimal', ...(opts.headers || {}) }
+  });
+  const save = async (table, row) => {
+    if (!LIVE) throw new Error('not-configured');
+    const r = await api(table, { method: 'POST', body: JSON.stringify(row) });
+    if (!r.ok) throw new Error('save-failed ' + r.status);
+  };
+  const alertMail = (subject, row) => {
+    if (!CFG.web3formsKey) return;
+    try { fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: CFG.web3formsKey, subject, from_name: 'SMG Surgicals website', ...row }) }).catch(() => {}); } catch (e) {}
+  };
+
+  /* ---------- privacy-friendly visit tracking (no cookies) ---------- */
+  let SID = '';
+  try { SID = sessionStorage.getItem('smg_sid') || ''; if (!SID) { SID = Math.random().toString(36).slice(2, 12); sessionStorage.setItem('smg_sid', SID); } } catch (e) { SID = Math.random().toString(36).slice(2, 12); }
+  const qs = new URLSearchParams(location.search);
+  const SOURCE = (() => {
+    const p = (qs.get('src') || qs.get('utm_source') || '').toLowerCase().slice(0, 40);
+    if (p) return p;
+    let ref = '';
+    try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+    if (!ref || ref.endsWith('smgsurgicals.com')) return 'direct';
+    if (/google\./.test(ref)) return 'google';
+    if (/whatsapp|wa\.me/.test(ref)) return 'whatsapp';
+    if (/linkedin/.test(ref)) return 'linkedin';
+    if (/instagram/.test(ref)) return 'instagram';
+    if (/facebook|fb\./.test(ref)) return 'facebook';
+    if (/bing\./.test(ref)) return 'bing';
+    return ref.slice(0, 60);
+  })();
+  const DEVICE = innerWidth < 600 ? 'phone' : innerWidth < 1024 ? 'tablet' : 'desktop';
+  let REGION = '';
+  try { REGION = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  const track = (event, label) => {
+    if (!LIVE) return;
+    save('page_events', { event, label: label ? String(label).slice(0, 80) : null, source: SOURCE, device: DEVICE, region: REGION.slice(0, 60), lang: (navigator.language || '').slice(0, 20), session: SID }).catch(() => {});
+  };
+  track('view', location.pathname);
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-track], a[href^="mailto:"]');
+    if (a) track('click', a.dataset.track || 'email');
+  });
+
   const PHONE = ''; // add tomorrow, e.g. '+91 98xxxxxx'
   document.getElementById('yr').textContent = new Date().getFullYear();
 
@@ -701,10 +867,21 @@ footer a{color:#fff}
   };
   const ic = (k) => `<svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="10" fill="#EAF0F6"/><g fill="none" stroke="#2C4A6B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${G[k]}</g></svg>`;
   const mail = (n) => 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Enquiry: ' + n);
-  document.getElementById('range').innerHTML = range.map(([k, n, d, c]) => `<article class="item" data-cat="${esc(c)}">${ic(k)}<span class="cat">${esc(c)}</span><div><b>${esc(n)}</b><span class="d">${esc(d)}</span></div><a href="${mail(n)}">Enquire <span aria-hidden="true">→</span></a></article>`).join('');
-  const cats = ['All', ...new Set(range.map((r) => r[3]))];
   const tabs = document.getElementById('tabs');
-  tabs.innerHTML = cats.map((c, i) => `<button type="button" class="tab" aria-pressed="${i === 0}" data-c="${esc(c)}">${esc(c)} <em>${c === 'All' ? range.length : range.filter((r) => r[3] === c).length}</em></button>`).join('');
+  const renderRange = (list) => {
+    document.getElementById('range').innerHTML = list.map(([k, n, d, c]) => `<article class="item" data-cat="${esc(c)}">${ic(G[k] ? k : 'plus')}<span class="cat">${esc(c)}</span><div><b>${esc(n)}</b><span class="d">${esc(d)}</span></div><a href="#partner" data-product="${esc(n)}">Enquire <span aria-hidden="true">→</span></a></article>`).join('');
+    const cats = ['All', ...new Set(list.map((r) => r[3]))];
+    tabs.innerHTML = cats.map((c, i) => `<button type="button" class="tab" aria-pressed="${i === 0}" data-c="${esc(c)}">${esc(c)} <em>${c === 'All' ? list.length : list.filter((r) => r[3] === c).length}</em></button>`).join('');
+    document.getElementById('productList').innerHTML = ['Absorbent cotton wool rolls', 'Zig-zag (pleated) cotton', ...list.map((r) => r[1])].map((n) => `<option value="${esc(n)}"></option>`).join('');
+  };
+  renderRange(range);
+  // product "Enquire" links prefill the B2B form
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-product]'); if (!a) return;
+    const f = document.getElementById('l-product'); if (f) f.value = a.dataset.product;
+    const b = document.querySelector('#ptypeSeg input[value="Bulk supply"]'); if (b) b.checked = true;
+    track('click', 'enquire:' + a.dataset.product);
+  });
   tabs.addEventListener('click', (e) => {
     const b = e.target.closest('.tab'); if (!b) return;
     tabs.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-pressed', String(t === b)));
@@ -721,6 +898,60 @@ footer a{color:#fff}
     ['Pharmacies & retail chains', 'Shelf-ready cotton packs for pharmacy chains and modern retail.', 'M8 12h20l-2 16H10zM14 12a4 4 0 0 1 8 0']
   ];
   document.getElementById('buyergrid').innerHTML = buyers.map(([t, d, p]) => `<div class="buyer"><svg width="40" height="40" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="#161616" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
+
+
+  /* ---------- forms: B2B Connect and Careers ---------- */
+  const tickSvg = '<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2C4A6B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const wire = (formId, table, required, subject, doneTitle, doneText) => {
+    const form = document.getElementById(formId); if (!form) return;
+    const err = form.querySelector('.ferr');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      let bad = null;
+      required.forEach((n) => { const el = form.elements[n]; const ok = el && el.value.trim() && (el.type !== 'email' || /.+@.+\..+/.test(el.value)); if (el) el.setAttribute('aria-invalid', String(!ok)); if (!ok && !bad) bad = el; });
+      if (bad) { err.textContent = 'Please fill in the required fields marked *.'; err.hidden = false; bad.focus(); return; }
+      const row = {};
+      [...form.elements].forEach((el) => { if (!el.name || (el.type === 'radio' && !el.checked)) return; const v = el.value.trim(); if (v) row[el.name] = v.slice(0, 3000); });
+      if (table === 'leads') row.source = SOURCE;
+      const btn = form.querySelector('button[type="submit"]'); const label = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        await save(table, row);
+        alertMail(subject + ': ' + (row.company || row.name), row);
+        track('submit', table);
+        form.innerHTML = `<div class="sdone" role="status"><div class="tick">${tickSvg}</div><h3>${doneTitle}</h3><p>${doneText}</p></div>`;
+      } catch (x) {
+        btn.disabled = false; btn.textContent = label;
+        const body = Object.entries(row).map(([k, v]) => k.replace('_', ' ') + ': ' + v).join('\n');
+        err.innerHTML = 'We could not send this online right now. Please email it to <a href="mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body) + '">' + EMAIL + '</a>.';
+        err.hidden = false;
+      }
+    });
+  };
+  wire('leadForm', 'leads', ['name', 'email'], 'New B2B enquiry', 'Thank you, your requirement is with us.', 'Our team will review it and get back to you personally.');
+  wire('jobForm', 'applications', ['name', 'phone', 'role'], 'New job application', 'Thanks for applying.', 'We will get back to you after reviewing your profile.');
+
+  /* ---------- editable content from the dashboard ---------- */
+  if (LIVE) {
+    api('site_content?select=key,value', { headers: { Prefer: '' } }).then((r) => r.ok ? r.json() : []).then((rows) => {
+      const c = Object.fromEntries((rows || []).map((r) => [r.key, r.value]));
+      if (Array.isArray(c.products_range) && c.products_range.length) renderRange(c.products_range.map((p) => [p.icon || 'plus', p.name || '', p.desc || '', p.cat || 'Other']));
+      if (Array.isArray(c.faq) && c.faq.length) document.querySelector('.faq-list').innerHTML = c.faq.map((f) => `<details><summary>${esc(f.q || '')}</summary><p>${esc(f.a || '')}</p></details>`).join('');
+      if (Array.isArray(c.badges) && c.badges.length) {
+        const ul = document.querySelector('.badges'), first = ul.querySelector('svg');
+        const sh = first ? first.outerHTML : '';
+        ul.innerHTML = c.badges.map((b) => `<li>${sh}<span><b>${esc(b.title || '')}</b><small>${esc(b.sub || '')}</small></span></li>`).join('');
+      }
+    }).catch(() => {});
+  }
+
+  /* section views */
+  if ('IntersectionObserver' in window) {
+    const seen = new Set();
+    const so = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting && !seen.has(en.target.id)) { seen.add(en.target.id); track('section', en.target.id); } }), { threshold: 0.35 });
+    document.querySelectorAll('main section[id]').forEach((sec) => so.observe(sec));
+  }
 
   /* ---------- FAQ chatbot (rule-based, no data leaves the page) ---------- */
   const faq = [
@@ -742,19 +973,28 @@ footer a{color:#fff}
       a: 'Email us at ' + EMAIL + ' and our team will reply personally.' },
     { k: ['gauze','bandage','dressing','ball','pad','bud','swab','gamgee'], chip: null,
       a: 'Yes, we can supply that through our network. Email ' + EMAIL + ' with the size, specification and quantity you need.' },
+    { k: ['contract','manufactur for','oem','private label','partner','distributor','distributorship','dealer','franchise'], chip: 'Partner with us', go: '#partner',
+      a: 'We work with partners for contract manufacturing, private label / OEM, bulk supply, distributorship and export. Share your requirement in the "Partner with SMG Surgicals" form and our team will get back to you.' },
+    { k: ['job','career','hiring','vacancy','work with','apply','resume','cv'], chip: 'Careers', go: '#careers',
+      a: 'We are building our team in Durg. Please fill the short application form in the Careers section and we will get back to you after reviewing your profile.' },
     { k: ['hi','hello','hey','namaste'], chip: null, a: 'Hello! How can we help you today?' }
   ];
   const msgs = document.getElementById('msgs');
   const say = (text, who) => { const d = document.createElement('div'); d.className = 'm ' + who; d.textContent = text; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; };
-  const answer = (q) => {
+  const match = (q) => {
     const s = q.toLowerCase();
     let best = null, score = 0;
     for (const f of faq) { const n = f.k.filter((k) => s.includes(k)).length; if (n > score) { score = n; best = f; } }
-    return best ? best.a : 'Thanks for your question. For anything specific, please email ' + EMAIL + ' and our team will reply personally.';
+    return best;
   };
-  const ask = (q) => { say(q, 'me'); setTimeout(() => say(answer(q), 'bot'), 350); };
+  const reply = (f) => {
+    say(f ? f.a : 'Thanks for your question. For anything specific, please email ' + EMAIL + ' and our team will reply personally.', 'bot');
+    if (f && f.go) { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = 'Open the form →'; b.style.alignSelf = 'flex-start'; b.addEventListener('click', () => { document.querySelector(f.go).scrollIntoView({ behavior: 'smooth' }); toggle(false); }); msgs.appendChild(b); msgs.scrollTop = msgs.scrollHeight; }
+  };
+  const logChat = (q, f) => { if (LIVE) save('chat_logs', { question: q.slice(0, 500), matched: f ? (f.chip || f.k[0]) : null, answered: !!f, session: SID }).catch(() => {}); };
+  const ask = (q) => { say(q, 'me'); const f = match(q); logChat(q, f); setTimeout(() => reply(f), 350); };
   const chips = document.getElementById('chips');
-  faq.filter((f) => f.chip).forEach((f) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = f.chip; b.addEventListener('click', () => { say(f.chip, 'me'); setTimeout(() => say(f.a, 'bot'), 350); }); chips.appendChild(b); });
+  faq.filter((f) => f.chip).forEach((f) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = f.chip; b.addEventListener('click', () => { say(f.chip, 'me'); logChat(f.chip, f); setTimeout(() => reply(f), 350); }); chips.appendChild(b); });
 
   const chat = document.getElementById('chat'), btn = document.getElementById('chatBtn');
   let started = false;

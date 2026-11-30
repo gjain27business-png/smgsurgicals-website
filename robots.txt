@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://smgsurgicals.com/sitemap.xml
+Disallow: /admin/
+Sitemap: https://www.smgsurgicals.com/sitemap.xml
