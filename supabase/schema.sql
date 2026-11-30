@@ -124,3 +124,12 @@ create index if not exists leads_created_idx on public.leads (created_at desc);
 create index if not exists apps_created_idx on public.applications (created_at desc);
 create index if not exists events_created_idx on public.page_events (created_at desc);
 create index if not exists chat_created_idx on public.chat_logs (created_at desc);
+
+-- ---------- API access (needed when "Grant API access to new tables" is off) ----------
+grant usage on schema public to anon, authenticated;
+grant insert on public.leads, public.applications, public.chat_logs, public.page_events to anon, authenticated;
+grant select on public.site_content to anon, authenticated;
+grant select, update, delete on public.leads, public.applications to authenticated;
+grant select on public.chat_logs, public.page_events, public.admins to authenticated;
+grant insert, update, delete on public.site_content to authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
