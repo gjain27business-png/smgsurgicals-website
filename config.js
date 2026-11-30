@@ -2,7 +2,7 @@
 // Fill these in after creating the Supabase project (Project Settings → API).
 // The anon key is designed to be public; never put the service_role key here.
 window.SMG_CONFIG = {
-  supabaseUrl: '',      // e.g. 'https://abcdefgh.supabase.co'
-  supabaseAnonKey: '',  // the long "anon public" key
+  supabaseUrl: 'https://qobnyxaawvqxtkyspwem.supabase.co',
+  supabaseAnonKey: 'sb_publishable_ua-HB9QbTQ9P-o2YyS9AgQ_VanQVsTa',  // publishable key (safe to be public)
   web3formsKey: ''      // optional: email alert for every new lead/application (web3forms.com)
 };

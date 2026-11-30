@@ -772,7 +772,7 @@ footer a{color:#fff}
   const LIVE = !!(CFG.supabaseUrl && CFG.supabaseAnonKey);
   const api = (path, opts = {}) => fetch(CFG.supabaseUrl.replace(/\/$/, '') + '/rest/v1/' + path, {
     ...opts,
-    headers: { apikey: CFG.supabaseAnonKey, Authorization: 'Bearer ' + CFG.supabaseAnonKey, 'Content-Type': 'application/json', Prefer: 'return=minimal', ...(opts.headers || {}) }
+    headers: { apikey: CFG.supabaseAnonKey, 'Content-Type': 'application/json', Prefer: 'return=minimal', ...(opts.headers || {}) }
   });
   const save = async (table, row) => {
     if (!LIVE) throw new Error('not-configured');
